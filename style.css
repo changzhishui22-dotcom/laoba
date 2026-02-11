@@ -1,0 +1,86 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+}
+
+/* 模拟卡死的覆盖层 */
+.lock-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    cursor: not-allowed;
+}
+
+/* 最终消息 */
+.final-message {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    display: none;
+}
+
+.final-message h1 {
+    font-size: 2.5rem;
+    text-align: center;
+    color: #ff0000;
+    font-weight: bold;
+    padding: 0 20px;
+    animation: pulse 1s infinite alternate;
+}
+
+/* 动画效果 */
+@keyframes pulse {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.1);
+    }
+}
+
+/* 适配手机屏幕 */
+@media (max-width: 768px) {
+    .final-message h1 {
+        font-size: 2rem;
+    }
+}
+
+/* 禁用所有用户交互 */
+.no-select {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* 禁止文本选择 */
+* {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
